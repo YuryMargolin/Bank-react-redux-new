@@ -1,9 +1,12 @@
 import {accountReducer} from "../reducer/accountReducer.js";
-import {createStore} from "redux";
+import {applyMiddleware, legacy_createStore as createStore} from "redux";
+import {logger} from "redux-logger/src";
+import {thunk} from "redux-thunk";
 
 const initialState = {
     balance: 0,
     quote: 'Winter is coming...',
 };
 
-export const store = createStore(accountReducer, initialState);
+export const store = createStore(accountReducer, initialState,
+    applyMiddleware(thunk, logger));
